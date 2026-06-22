@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI To-Do List</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+  <div class="app">
+    <header class="app-header">
+      <h1>🧠 AI To-Do List</h1>
+      <p class="subtitle">Tasks are auto-categorized as Work, Personal, or Urgent</p>
+    </header>
+
+    <!-- ADD TASK FORM -->
+    <form id="task-form" class="task-form">
+      <input
+        type="text"
+        id="task-input"
+        placeholder="Type a task... e.g. 'Submit report by Friday'"
+        autocomplete="off"
+        required
+      />
+
+      <select id="category-select">
+        <option value="Auto">Auto-detect (AI)</option>
+        <option value="Work">Work</option>
+        <option value="Personal">Personal</option>
+        <option value="Urgent">Urgent</option>
+      </select>
+
+      <button type="submit">Add Task</button>
+    </form>
+
+    <!-- LIVE AI PREVIEW -->
+    <div id="ai-preview" class="ai-preview hidden">
+      AI predicts category: <span id="predicted-category"></span>
+    </div>
+
+    <!-- FILTER TABS -->
+    <div class="filter-tabs">
+      <button class="filter-btn active" data-filter="All">All</button>
+      <button class="filter-btn" data-filter="Work">Work</button>
+      <button class="filter-btn" data-filter="Personal">Personal</button>
+      <button class="filter-btn" data-filter="Urgent">Urgent</button>
+    </div>
+
+    <!-- TASK LIST -->
+    <ul id="task-list" class="task-list">
+      <!-- Tasks are injected here by JavaScript -->
+    </ul>
+
+    <p id="empty-message" class="empty-message hidden">
+      No tasks yet. Add one above! ✨
+    </p>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
